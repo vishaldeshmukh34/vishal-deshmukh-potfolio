@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vishal Portfolio</title>
+  <style>
+    /* -----------------
+       Global Styles
+    ------------------ */
+    :root {
+      --primary: #FFD700; /* default yellow */
+      --secondary: #FF4C4C;
+      --bg-light: #fff;
+      --bg-dark: #111;
+      --text-light: #fff;
+      --text-dark: #111;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      line-height: 1.6;
+      background: var(--bg-light);
+      color: var(--text-dark);
+      transition: background 0.3s, color 0.3s;
+    }
+
+    body.dark {
+      background: var(--bg-dark);
+      color: var(--text-light);
+    }
+
+    h1, h2, h3 { margin: 0 0 10px; }
+    a { text-decoration: none; color: inherit; }
+
+    /* -----------------
+       Navbar
+    ------------------ */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 40px;
+      background: var(--bg-dark);
+      color: var(--text-light);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 20px;
+    }
+    .nav-links a {
+      color: var(--text-light);
+      position: relative;
+    }
+    .nav-links a::after {
+      content: "";
+      width: 0%;
+      height: 2px;
+      background: var(--primary);
+      position: absolute;
+      left: 0;
+      bottom: -5px;
+      transition: 0.3s;
+    }
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+    .menu-toggle {
+      display: none;
+      font-size: 25px;
+      cursor: pointer;
+    }
+
+    /* -----------------
+       Hero
+    ------------------ */
+    .hero {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, var(--bg-dark), var(--secondary), var(--primary));
+      color: var(--text-light);
+      text-align: center;
+      padding: 0 20px;
+    }
+    .hero .highlight { color: var(--primary); }
+    .hero-buttons { margin-top: 20px; }
+    .btn {
+      display: inline-block;
+      padding: 10px 20px;
+      margin: 5px;
+      background: var(--primary);
+      color: var(--bg-dark);
+      border-radius: 25px;
+      transition: 0.3s;
+    }
+    .btn:hover { transform: scale(1.05); }
+    .btn.secondary {
+      background: var(--secondary);
+      color: var(--text-light);
+    }
+
+    /* -----------------
+       About
+    ------------------ */
+    .about {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      padding: 60px 10%;
+      flex-wrap: wrap;
+    }
+    .profile-pic {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      border: 5px solid var(--primary);
+    }
+
+   /* Skills Section */
+.skills {
+  padding: 4rem 2rem;
+  text-align: center;
+  background: #f9f9f9;
+  transition: background 0.3s, color 0.3s;
+}
+
+.skills h2 {
+  font-size: 2rem;
+  margin-bottom: 2rem;
+}
+
+.skill-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.skill-card {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  transition: transform 0.3s;
+}
+
+.skill-card:hover {
+  transform: translateY(-5px);
+}
+
+.skill-card h3 {
+  margin-bottom: 1rem;
+}
+
+/* Progress bar */
+.progress {
+  background: #e0e0e0;
+  border-radius: 20px;
+  overflow: hidden;
+  height: 20px;
+}
+
+.progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #ff0000, #ffd700);
+  color: white;
+  text-align: right;
+  padding-right: 8px;
+  font-size: 0.8rem;
+  line-height: 20px;
+  border-radius: 20px;
+  transition: width 1s ease-in-out;
+}
+
+/* Dark Mode Fix */
+body.dark .skills {
+  background: #1a1a1a;
+  color: white;
+}
+
+body.dark .skill-card {
+  background: #2a2a2a;
+}
+
+body.dark .progress {
+  background: #333;
+}
+
+
+    /* -----------------
+       Projects
+    ------------------ */
+    .projects {
+      padding: 60px 10%;
+      text-align: center;
+    }
+    .project-grid {
+      display: grid;
+      gap: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    }
+    .project-card {
+      background: var(--bg-light);
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      overflow: hidden;
+      padding: 15px;
+      transition: 0.3s;
+    }
+    .project-card img {
+      width: 100%;
+      border-radius: 10px;
+    }
+    .project-card:hover {
+      transform: scale(1.02);
+    }
+    body.dark .project-card {
+      background: #222;
+      border: 1px solid #444;
+    }
+
+    /* -----------------
+       Contact
+    ------------------ */
+    .contact {
+      padding: 60px 10%;
+      text-align: center;
+    }
+    .contact form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 400px;
+      margin: auto;
+    }
+    .contact input, .contact textarea {
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+    }
+    .socials { margin-top: 20px; }
+
+    /* -----------------
+       Footer
+    ------------------ */
+    .footer {
+      background: var(--bg-dark);
+      color: var(--text-light);
+      text-align: center;
+      padding: 20px;
+    }
+
+    /* -----------------
+       Style Switcher
+    ------------------ */
+    .style-switcher {
+      position: fixed;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: #fff;
+      padding: 10px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+    .color-btn {
+      width: 25px;
+      height: 25px;
+      border-radius: 50%;
+      margin: 5px;
+      border: none;
+      cursor: pointer;
+    }
+
+    /* -----------------
+       Responsive
+    ------------------ */
+    @media(max-width: 768px) {
+      .nav-links {
+        position: absolute;
+        top: 60px;
+        right: 0;
+        background: var(--bg-dark);
+        flex-direction: column;
+        width: 200px;
+        display: none;
+        padding: 15px;
+      }
+      .nav-links.show { display: flex; }
+      .menu-toggle { display: block; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo">Vishal</div>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <span class="menu-toggle">☰</span>
+    <button id="mode-toggle">☀</button>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="hero" class="hero">
+    <h1>Hi, I’m <span class="highlight">Vishal</span></h1>
+    <h2 class="typing"></h2>
+    <p>A passionate Web Developer 🚀</p>
+    <div class="hero-buttons">
+      <a href="#projects" class="btn">View My Work</a>
+      <a href="#contact" class="btn secondary">Contact Me</a>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="about">
+    <img src="WhatsApp Image 2025-08-26 at 19.50.42_a4c1b557.jpg" class="profile-pic" alt="Vishal">
+    <div>
+      <h2>About Me</h2>
+      <p>I am Vishal, a web developer passionate about building modern, responsive websites.</p>
+      <a href="#" class="btn">Download Resume</a>
+    </div>
+  </section>
+
+ <!-- Skill Section -->
+<section class="skills">
+  <h2>My Skills</h2>
+  <div class="skill-container">
+    <div class="skill-card">
+      <h3>HTML</h3>
+      <div class="progress">
+        <div class="progress-bar" style="width: 90%;">90%</div>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <h3>CSS</h3>
+      <div class="progress">
+        <div class="progress-bar" style="width: 85%;">85%</div>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <h3>JavaScript</h3>
+      <div class="progress">
+        <div class="progress-bar" style="width: 75%;">75%</div>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <h3>React</h3>
+      <div class="progress">
+        <div class="progress-bar" style="width: 70%;">70%</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+  <!-- Projects -->
+  <section id="projects" class="projects">
+    <h2>Projects</h2>
+    <div class="project-grid">
+      <div class="project-card">
+        <img src="hotel-Hotel-Hd-Beach-Resort-F121062_ef65e991435.webp" alt="Project 1">
+        <h3>Project One</h3>
+        <p>Cool project description.</p>
+        <a href="#" class="btn">Live Demo</a>
+        <a href="#" class="btn secondary">GitHub</a>
+      </div>
+      <div class="project-card">
+        <img src="foto-hotel-121ab53d.webp" alt="Project 2">
+        <h3>Project Two</h3>
+        <p>Another project description.</p>
+        <a href="#" class="btn">Live Demo</a>
+        <a href="#" class="btn secondary">GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="contact">
+    <h2>Contact Me</h2>
+    <form>
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <textarea placeholder="Your Message" required></textarea>
+      <button type="submit" class="btn">Send</button>
+    </form>
+    <div class="socials">
+      <a href="#">LinkedIn</a> | <a href="#">GitHub</a> | <a href="#">Twitter</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>© 2025 Vishal. All Rights Reserved.</p>
+  </footer>
+
+  <!-- Style Switcher -->
+  <div class="style-switcher">
+    <button class="color-btn" style="background:#FFD700" onclick="setColor('#FFD700')"></button>
+    <button class="color-btn" style="background:#FF4C4C" onclick="setColor('#FF4C4C')"></button>
+    <button class="color-btn" style="background:#3498db" onclick="setColor('#3498db')"></button>
+    <button class="color-btn" style="background:#2ecc71" onclick="setColor('#2ecc71')"></button>
+    <button class="color-btn" style="background:#9b59b6" onclick="setColor('#9b59b6')"></button>
+  </div>
+
+  <script>
+    // Typing Effect
+    const typing = document.querySelector('.typing');
+    const roles = ["Web Developer", "Frontend Designer", "JavaScript Enthusiast"];
+    let i = 0, j = 0, currentRole = "";
+    function type() {
+      if (j < roles[i].length) {
+        currentRole += roles[i][j];
+        typing.textContent = currentRole;
+        j++;
+        setTimeout(type, 100);
+      } else { setTimeout(erase, 1500); }
+    }
+    function erase() {
+      if (j > 0) {
+        currentRole = currentRole.slice(0, -1);
+        typing.textContent = currentRole;
+        j--;
+        setTimeout(erase, 50);
+      } else {
+        i = (i + 1) % roles.length;
+        setTimeout(type, 500);
+      }
+    }
+    type();
+     
+
+     // Animate skill bars when in viewport
+const skillBars = document.querySelectorAll(".progress-bar");
+
+function animateSkills() {
+  skillBars.forEach(bar => {
+    const value = bar.getAttribute("style").match(/width:\s*(\d+)%/)[1];
+    bar.style.width = "0%";
+    setTimeout(() => {
+      bar.style.width = value + "%";
+    }, 300);
+  });
+}
+
+window.addEventListener("load", animateSkills);
+
+    // Dark/Light Mode
+    const toggleBtn = document.getElementById('mode-toggle');
+    toggleBtn.addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+      toggleBtn.textContent = document.body.classList.contains('dark') ? "🌙" : "☀";
+    });
+
+    // Mobile Menu Toggle
+    const menuToggle = document.querySelector('.menu-toggle');
+    const navLinks = document.querySelector('.nav-links');
+    menuToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('show');
+    });
+
+    // Color Skin Switcher
+    function setColor(color) {
+      document.documentElement.style.setProperty('--primary', color);
+    }
+  </script>
+</body>
+</html>
